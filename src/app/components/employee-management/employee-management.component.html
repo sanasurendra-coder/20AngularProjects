@@ -1,0 +1,31 @@
+<div class="container">
+  <h2>Employee Management</h2>
+
+  <div class="form-group">
+    <label for="employee">Employee:</label>
+    <select id="employee" [ngModel]="selectedEmployee()" (ngModelChange)="selectedEmployee.set($event)">
+      <option *ngFor="let employee of employees" [value]="employee">{{ employee }}</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="role">Role:</label>
+    <select id="role" [ngModel]="selectedRole()" (ngModelChange)="selectedRole.set($event)">
+      <option *ngFor="let role of roles" [value]="role.name">{{ role.name }}</option>
+    </select>
+  </div>
+
+  <div class="child-components-container">
+    <app-role-responsibilities [selectedRole]="selectedRole()"></app-role-responsibilities>
+    <app-reporting-employees [selectedEmployee]="selectedEmployee()" [employees]="employees" [selectedRole]="selectedRole()"></app-reporting-employees>
+  </div>
+
+  <div class="explanation">
+    <h3>Approach and Technologies Used:</h3>
+    <p>This application demonstrates a modern Angular architecture using Signals for state management.</p>
+    <p>State changes in the parent component (e.g., selecting an employee) are propagated to child components through signal inputs.</p>
+    <p>Child components use `computed` signals to reactively derive and update their own state, ensuring efficient change detection.</p>
+    <p>This approach minimizes re-renders and creates a highly performant, scalable, and maintainable application.</p>
+    <p><b>To see it in action:</b> Select an employee, assign a role, and see how the responsibilities and reporting structure change instantly.</p>
+  </div>
+</div>
